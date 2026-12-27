@@ -203,6 +203,14 @@ class NormalizedParse(unittest.TestCase):
                                   'words': [['wlos', 'a hair'], ['', ''],
                                             ['', '']]}]}
 
+    def test_normalize_unindexed_arrays(self):
+        query = "payload[transaction][invoice_uids][]=first"
+        self.assertEqual(parse(query, normalized=True),
+                         {"payload": {"transaction": {"invoice_uids": ["first"]}}})
+        self.assertEqual(parse("a[]=1&a[]=2", normalized=True), {"a": [1, 2]})
+        self.assertEqual(parse("a[]=", normalized=True), {"a": [""]})
+        self.assertEqual(parse("a[]=1"), {"a": {"": 1}})
+
     def test_parse_normalized(self):
         result = parse(build(self.knownValues), normalized=True)
         self.assertEqual(self.knownValuesNormalized, result)

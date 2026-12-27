@@ -190,7 +190,8 @@ def _normalize(d):
                     temp_new.append(_normalize(v1))
                 newd[k] = temp_new
             elif first_key == '':
-                newd[k] = v.values()[0]
+                values = v['']
+                newd[k] = values if isinstance(values, list) else [values]
             else:
                 newd[k] = _normalize(v)
         else:
